@@ -11,7 +11,19 @@ h1 { font-size: 1.5rem; margin: 0 0 16px; }
 .key { display: flex; align-items: center; justify-content: center; border-radius: 12px;
        background: #2a2e37; font-size: 1.6rem; cursor: pointer; touch-action: none; transition: background .05s; }
 .key.active { background: #3b82f6; }
-.key.stop { background: #8b1e1e; font-size: .9rem; font-weight: 700; }
+.key.stop { background: #8b1e1e; }
+/* Icons are drawn with CSS (no text), so there's nothing for the browser to select. */
+.key::before { content: ""; background: #e6e6e6; }
+.key[data-key]::before { width: 28px; height: 24px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.key[data-key="right"]::before { transform: rotate(90deg); }
+.key[data-key="down"]::before  { transform: rotate(180deg); }
+.key[data-key="left"]::before  { transform: rotate(270deg); }
+.key.stop::before { width: 24px; height: 24px; border-radius: 3px; }
+/* Stop iOS Safari selecting, showing the long-press menu, or flashing on tap. */
+.dpad, .dpad * {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
 .speed { display: block; margin-bottom: 16px; }
 .speed input { width: 100%; }
 #readout { background: #0e0f12; padding: 12px; border-radius: 8px; text-align: left; display: inline-block; min-width: 160px; }

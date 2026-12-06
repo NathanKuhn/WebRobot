@@ -64,7 +64,12 @@ document.querySelectorAll(".key[data-key]").forEach((el) => {
   el.addEventListener("pointerup", () => setHeld(dir, false));
   el.addEventListener("pointercancel", () => setHeld(dir, false));
 });
-document.getElementById("stop-btn").addEventListener("click", () => { releaseAll(); send({ type: "stop" }); });
+document.getElementById("stop-btn").addEventListener("pointerdown", () => { releaseAll(); send({ type: "stop" }); });
+// On iPhone, a long press or double tap on the pad would otherwise select text,
+// open the callout menu, or zoom. Cancelling touchstart prevents all of those.
+const dpadEl = document.querySelector(".dpad");
+dpadEl.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+dpadEl.addEventListener("contextmenu", (e) => e.preventDefault());
 
 speedEl.addEventListener("input", () => { speedValEl.textContent = speedEl.value + "%"; });
 
