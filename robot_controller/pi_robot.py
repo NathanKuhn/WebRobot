@@ -37,8 +37,9 @@ class PiRobot(Robot):
             from gpiozero import Motor
         except ImportError as exc:
             raise RuntimeError(
-                "gpiozero is not installed. On the Pi, create the venv with "
-                "--system-site-packages or run: pip install -e \".[pi]\""
+                "gpiozero is not installed. On the Pi run: "
+                "sudo apt install python3-gpiozero python3-lgpio, then recreate the venv with "
+                "python3 -m venv --system-site-packages .venv (see README)"
             ) from exc
 
         self.left_motor = Motor(left.forward, left.backward, enable=left.enable)

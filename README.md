@@ -7,12 +7,30 @@ computer** (read with the browser Gamepad API).
 
 ## Setup
 
+### On your computer (development, mock robot)
+
 ```bash
 python -m venv .venv
 # Windows:      .venv\Scripts\activate
-# Linux / Pi:   source .venv/bin/activate
+# macOS/Linux:  source .venv/bin/activate
 pip install -e ".[dev]"
 ```
+
+### On the Raspberry Pi
+
+```bash
+sudo apt install python3-gpiozero python3-lgpio   # usually preinstalled on Raspberry Pi OS
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+`--system-site-packages` is required: it lets the venv use the system's `lgpio`
+pin library, which gpiozero needs to control the pins (and which can't easily be
+installed with pip). gpiozero itself is installed automatically on a Pi.
+
+If you already created `.venv` without that flag, delete it (`rm -rf .venv`) and
+run the commands above again.
 
 ## Run
 
@@ -53,17 +71,11 @@ Find the Pi's address with `hostname -I`.
 `PiRobot` ([robot_controller/pi_robot.py](robot_controller/pi_robot.py)) drives two
 DC motors through an H-bridge (L298N, DRV8833, TB6612FNG, ...) using `gpiozero`.
 gpiozero is only imported when `--robot pi` is used, so everything else runs anywhere.
-
-gpiozero comes with Raspberry Pi OS, so let the venv see system packages:
+After following the [Raspberry Pi setup](#on-the-raspberry-pi) above:
 
 ```bash
-python -m venv --system-site-packages .venv
-source .venv/bin/activate
-pip install -e .
 python -m robot_controller --robot pi
 ```
-
-(Alternatively `pip install -e ".[pi]"`, but on a Pi 5 you will also need the `lgpio` pin library.)
 
 Motor pins and server settings live in [config.toml](config.toml). Set
 `robot = "pi"` there, or pass `--robot pi`. Pins are BCM numbers; add `enable`
