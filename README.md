@@ -83,11 +83,20 @@ for drivers with a separate PWM speed pin (ENA/ENB on an L298N). If a wheel
 spins the wrong way, swap its `forward` and `backward` values instead of rewiring:
 
 ```toml
+[motors]
+min_speed = 0.2   # lowest power for a moving motor (0 disables)
+
 [motors.left]
 forward = 5
 backward = 6
 enable = 12
+trim = 1.0        # lower the faster wheel (e.g. 0.95) if the robot drifts
 ```
+
+- **`min_speed`**: motors usually don't turn at very low power, so any non-zero
+  speed is rescaled into `min_speed`..1. Zero still means stopped.
+- **`trim`**: if the robot pulls to one side when driving straight, lower the
+  `trim` of the wheel on the *opposite* side (the faster one) a little at a time.
 
 Use a different file with `--config path/to/file.toml`. `--robot`, `--host` and
 `--port` on the command line override the file.

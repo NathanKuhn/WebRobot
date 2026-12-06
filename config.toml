@@ -10,14 +10,23 @@ port = 8000
 #   forward / backward : H-bridge direction inputs (IN1 / IN2)
 #   enable             : optional PWM speed pin (ENA / ENB on an L298N).
 #                        Remove it if your driver has no enable pin (e.g. DRV8833).
+#   trim               : speed multiplier (0 to 1). If the robot drifts to one
+#                        side, lower the trim of the faster wheel (e.g. 0.95).
 #   If a wheel spins the wrong way, swap its forward and backward pins.
+
+[motors]
+# Lowest power sent to a moving motor (0 to 1). Any non-zero speed is scaled
+# into min_speed..1 so gentle inputs still turn the wheels. 0 disables this.
+min_speed = 0.2
 
 [motors.left]
 forward = 17
 backward = 27
 enable = 12
+trim = 1.0
 
 [motors.right]
 forward = 23
 backward = 22
 enable = 13
+trim = 0.95

@@ -14,7 +14,7 @@ def build_robot(config: Config) -> Robot:
     if config.server.robot == "pi":
         from .pi_robot import PiRobot
 
-        return PiRobot(left=config.left, right=config.right)
+        return PiRobot(left=config.left, right=config.right, min_speed=config.min_speed)
     return MockRobot()
 
 
