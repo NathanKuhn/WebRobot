@@ -1,0 +1,25 @@
+# Robot controller configuration.
+# Command-line options (--robot, --host, --port) override these values.
+
+[server]
+robot = "mock"      # "mock" (logs only) or "pi" (real motors via gpiozero)
+host = "0.0.0.0"    # 0.0.0.0 = reachable from other computers on the network
+port = 8000
+
+# Motor pins use BCM GPIO numbers.
+#   forward / backward : H-bridge direction inputs (IN1 / IN2)
+#   enable             : optional PWM speed pin (ENA / ENB on an L298N).
+#                        Remove it if your driver has no enable pin (e.g. DRV8833).
+#   invert             : set true if the wheel spins the wrong way.
+
+[motors.left]
+forward = 4
+backward = 14
+# enable = 12
+invert = false
+
+[motors.right]
+forward = 17
+backward = 18
+# enable = 13
+invert = false

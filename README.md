@@ -1,0 +1,90 @@
+# Robot Controller
+
+A web server (meant to run on a Raspberry Pi) that serves a control page. Open
+it from any computer on the same network and drive the robot with the
+**arrow keys / WASD**, the on-screen buttons, or a **gamepad plugged into that
+computer** (read with the browser Gamepad API).
+
+## Setup
+
+```bash
+python -m venv .venv
+# Windows:      .venv\Scripts\activate
+# Linux / Pi:   source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+## Run
+
+```bash
+python -m robot_controller            # or: robot-controller
+python -m robot_controller --port 8080   # overrides config.toml
+```
+
+Then browse to `http://<pi-ip-address>:8000` (or `http://localhost:8000` locally).
+Find the Pi's address with `hostname -I`.
+
+## Controls
+
+| Input              | Action                         |
+|--------------------|--------------------------------|
+| Arrow keys / WASD  | Drive / turn                   |
+| Space              | Stop                           |
+| Gamepad left stick | Forward / backward (press a button once to activate) |
+| Gamepad right stick | Rotate                        |
+| Gamepad D-pad      | Drive / turn                   |
+| Speed slider       | Scales the maximum speed       |
+
+## How it works
+
+- [robot_controller/robot.py](robot_controller/robot.py): the `Robot` interface
+  (`drive(linear, angular)`, `stop()`, plus `forward()`, `backward()`,
+  `turn_left()`, `turn_right()`). `MockRobot` just logs commands.
+- [robot_controller/server.py](robot_controller/server.py): FastAPI app. The page
+  sends JSON over the `/ws` WebSocket:
+  - `{"type": "drive", "linear": -1..1, "angular": -1..1}`
+  - `{"type": "stop"}`
+- **Safety:** the robot stops when the client disconnects, and a watchdog stops
+  it if no command arrives for 0.5 s (e.g. Wi-Fi drops). The browser resends
+  commands at 20 Hz while moving.
+
+## Running on the Raspberry Pi
+
+`PiRobot` ([robot_controller/pi_robot.py](robot_controller/pi_robot.py)) drives two
+DC motors through an H-bridge (L298N, DRV8833, TB6612FNG, ...) using `gpiozero`.
+gpiozero is only imported when `--robot pi` is used, so everything else runs anywhere.
+
+gpiozero comes with Raspberry Pi OS, so let the venv see system packages:
+
+```bash
+python -m venv --system-site-packages .venv
+source .venv/bin/activate
+pip install -e .
+python -m robot_controller --robot pi
+```
+
+(Alternatively `pip install -e ".[pi]"`, but on a Pi 5 you will also need the `lgpio` pin library.)
+
+Motor pins and server settings live in [config.toml](config.toml). Set
+`robot = "pi"` there, or pass `--robot pi`. Pins are BCM numbers; add `enable`
+for drivers with a separate PWM speed pin (ENA/ENB on an L298N), and set
+`invert = true` if a wheel spins the wrong way instead of rewiring:
+
+```toml
+[motors.left]
+forward = 5
+backward = 6
+enable = 12
+invert = false
+```
+
+Use a different file with `--config path/to/file.toml`. `--robot`, `--host` and
+`--port` on the command line override the file.
+
+To support other hardware, subclass `Robot` and implement `drive()` and `stop()`.
+
+## Tests
+
+```bash
+pytest
+```

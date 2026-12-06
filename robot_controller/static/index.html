@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Controller</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Robot Controller</h1>
+
+    <div class="status-row">
+      <span id="conn" class="pill bad">Disconnected</span>
+      <span id="pad" class="pill">No gamepad</span>
+    </div>
+
+    <div class="dpad">
+      <div></div><div class="key" data-key="up">&#9650;</div><div></div>
+      <div class="key" data-key="left">&#9664;</div>
+      <div class="key stop" id="stop-btn">STOP</div>
+      <div class="key" data-key="right">&#9654;</div>
+      <div></div><div class="key" data-key="down">&#9660;</div><div></div>
+    </div>
+
+    <label class="speed">
+      Max speed <span id="speed-val">60%</span>
+      <input id="speed" type="range" min="10" max="100" step="5" value="60">
+    </label>
+
+    <pre id="readout">linear  +0.00
+angular +0.00</pre>
+
+    <p class="help">
+      Arrow keys / WASD to drive, Space to stop.<br>
+      Gamepad: left stick forward/back, right stick to rotate, D-pad also drives
+      (press any button once to activate).
+    </p>
+
+    <details class="debug">
+      <summary>Gamepad debug</summary>
+      <pre id="pad-debug">No gamepad detected</pre>
+    </details>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
