@@ -47,11 +47,12 @@ def fake_gpiozero(monkeypatch):
 
 
 def test_drive_with_fake_gpiozero(fake_gpiozero):
-    bot = PiRobot(left=MotorPins(1, 2, 3), right=MotorPins(4, 5, invert=True))
+    bot = PiRobot(left=MotorPins(1, 2, 3), right=MotorPins(4, 5))
     assert bot.left_motor.pins == (1, 2, 3)
+    assert bot.right_motor.pins == (4, 5, None)
     bot.drive(0.5, 0.25)
     assert bot.left_motor.value == 0.75
-    assert bot.right_motor.value == -0.25   # inverted
+    assert bot.right_motor.value == 0.25
     bot.close()
     assert bot.left_motor.value == bot.right_motor.value == 0.0
     assert bot.left_motor.closed and bot.right_motor.closed

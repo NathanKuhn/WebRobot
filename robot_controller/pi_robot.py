@@ -43,19 +43,12 @@ class PiRobot(Robot):
 
         self.left_motor = Motor(left.forward, left.backward, enable=left.enable)
         self.right_motor = Motor(right.forward, right.backward, enable=right.enable)
-        # Flip a side if it's wired backwards rather than rewiring.
-        self.invert_left = left.invert
-        self.invert_right = right.invert
         log.info("PiRobot ready: left=%s right=%s", left, right)
-
-    @staticmethod
-    def _set(motor, speed: float) -> None:
-        motor.value = speed  # gpiozero Motor accepts -1..1 directly
 
     def drive(self, linear: float, angular: float) -> None:
         left, right = mix(linear, angular)
-        self._set(self.left_motor, -left if self.invert_left else left)
-        self._set(self.right_motor, -right if self.invert_right else right)
+        self.left_motor.value = left
+        self.right_motor.value = right
 
     def stop(self) -> None:
         self.left_motor.stop()

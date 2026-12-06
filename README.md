@@ -67,15 +67,14 @@ python -m robot_controller --robot pi
 
 Motor pins and server settings live in [config.toml](config.toml). Set
 `robot = "pi"` there, or pass `--robot pi`. Pins are BCM numbers; add `enable`
-for drivers with a separate PWM speed pin (ENA/ENB on an L298N), and set
-`invert = true` if a wheel spins the wrong way instead of rewiring:
+for drivers with a separate PWM speed pin (ENA/ENB on an L298N). If a wheel
+spins the wrong way, swap its `forward` and `backward` values instead of rewiring:
 
 ```toml
 [motors.left]
 forward = 5
 backward = 6
 enable = 12
-invert = false
 ```
 
 Use a different file with `--config path/to/file.toml`. `--robot`, `--host` and

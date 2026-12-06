@@ -22,7 +22,6 @@ class MotorPins:
     forward: int
     backward: int
     enable: Optional[int] = None
-    invert: bool = False
 
 
 @dataclass
